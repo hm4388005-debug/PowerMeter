@@ -204,6 +204,28 @@ document.getElementById("readingValue").value = "";
 
 showHistory();
 </script>
+<section style="background:#fff;padding:18px;margin:15px;border-radius:12px;">
+  <h2>📅 Monthly Usage</h2>
+  <p>মাসভিত্তিক বিদ্যুৎ ব্যবহারের হিসাব</p>
+  <div id="monthlyUsage">রিডিং হিসাব করা হচ্ছে...</div>
+</section>
 
+<script>
+const readings = JSON.parse(
+  localStorage.getItem("powermeter_readings") || "[]"
+);
+
+const monthly = {};
+
+readings.forEach(item => {
+  const month = item.date.slice(0, 7);
+  monthly[month] = (monthly[month] || 0) + Number(item.units || 0);
+});
+
+document.getElementById("monthlyUsage").innerHTML =
+  Object.keys(monthly).sort().reverse().map(month =>
+    `<p><b>${month}</b> — ${monthly[month].toFixed(2)} ইউনিট</p>`
+  ).join("") || "এখনো কোনো মাসিক হিসাব নেই।";
+</script>
 </body>
   </html>
