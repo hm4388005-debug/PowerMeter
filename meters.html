@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerMeter - Meter Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#14213d;color:white;padding:20px;text-align:center}
+.container{max-width:750px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 3px 12px #00000010}
+h2{margin-top:0;color:#14213d}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3df;border-radius:8px;font-size:15px}
+button{background:#00a896;color:white;border:0;font-weight:bold;cursor:pointer}
+.delete{background:#dc3545}
+.meter{border-left:5px solid #00a896}
+small{color:#64748b}
+.notice{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px}
+a{color:#00a896;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ PowerMeter</h1>
+<p>Universal Meter Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>➕ নতুন মিটার যোগ করুন</h2>
+
+<form id="meterForm">
+<input id="meterName" placeholder="মিটারের নাম (যেমন: Home Meter)" required>
+<input id="company" placeholder="কোম্পানির নাম" required>
+<input id="model" placeholder="মিটারের মডেল">
+
+<select id="type" required>
+<option value="">মিটারের ধরন নির্বাচন করুন</option>
+<option>Analog Meter</option>
+<option>Digital Meter</option>
+<option>Prepaid Meter</option>
+<option>Postpaid Meter</option>
+<option>Smart Meter</option>
+<option>Three Phase Meter</option>
+<option>Net Meter</option>
+</select>
+
+<select id="phase">
+<option>Single Phase</option>
+<option>Three Phase</option>
+</select>
+
+<select id="connection">
+<option>Bluetooth</option>
+<option>Wi-Fi</option>
+<option>Optical Port</option>
+<option>RS485</option>
+<option>Other</option>
+</select>
+
+<button type="submit">মিটার যোগ করুন</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📋 আমার মিটারসমূহ</h2>
+<div id="meterList">
+<p>এখনো কোনো মিটার যোগ করা হয়নি।</p>
+</div>
+</div>
+
+<div class="notice">
+<strong>গুরুত্বপূর্ণ:</strong> এটি আপাতত মিটারের তথ্য সংরক্ষণের ডেমো ব্যবস্থা। এখানে মিটার যোগ করলেই লাইভ বিদ্যুৎ রিডিং পাওয়া যাবে না। বাস্তব সংযোগের জন্য মিটারের সামঞ্জস্যপূর্ণ প্রোটোকল ও অনুমোদিত ইন্টারফেস প্রয়োজন।
+</div>
+
+<p><a href="dashboard.html">← Dashboard-এ ফিরে যান</a></p>
+
+</div>
+
+<script>
+const form = document.getElementById("meterForm");
+const list = document.getElementById("meterList");
+
+let meters = JSON.parse(localStorage.getItem("powermeter_meters") || "[]");
+
+function saveMeters(){
+localStorage.setItem("powermeter_meters", JSON.stringify(meters));
+showMeters();
+}
+
+function showMeters(){
+if(meters.length === 0){
+list.innerHTML = "<p>এখনো কোনো মিটার যোগ করা হয়নি।</p>";
+return;
+}
+
+list.innerHTML = "";
+
+meters.forEach((meter,index)=>{
+const div = document.createElement("div");
+div.className = "card meter";
+
+const title = document.createElement("h3");
+title.textContent = "⚡ " + meter.name;
+
+const details = document.createElement("p");
+details.textContent =
+"কোম্পানি: " + meter.company +
+" | মডেল: " + (meter.model || "উল্লেখ নেই") +
+" | ধরন: " + meter.type +
+" | ফেজ: " + meter.phase +
+" | সংযোগ: " + meter.connection;
+
+const status = document.createElement("small");
+status.textContent = "অবস্থা: নিবন্ধিত (লাইভ সংযোগ নয়)";
+
+const del = document.createElement("button");
+del.className = "delete";
+del.textContent = "মুছে ফেলুন";
+del.addEventListener("click",()=>{
+if(confirm("এই মিটারটি মুছে ফেলতে চান?")){
+meters.splice(index,1);
+saveMeters();
+}
+});
+
+div.append(title,details,status,del);
+list.appendChild(div);
+});
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+meters.push({
+name:document.getElementById("meterName").value.trim(),
+company:document.getElementById("company").value.trim(),
+model:document.getElementById("model").value.trim(),
+type:document.getElementById("type").value,
+phase:document.getElementById("phase").value,
+connection:document.getElementById("connection").value
+});
+
+saveMeters();
+form.reset();
+alert("মিটার সফলভাবে যোগ হয়েছে!");
+});
+
+showMeters();
+</script>
+
+</body>
+  </html>
