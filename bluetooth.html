@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>PowerMeter Bluetooth</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#142338;
+}
+header{
+  background:#10243a;
+  color:white;
+  padding:22px;
+  border-radius:16px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-top:18px;
+  border-radius:16px;
+  box-shadow:0 3px 12px #0000000a;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:12px;
+  border:0;
+  border-radius:10px;
+  background:#087f8c;
+  color:white;
+  font-size:16px;
+}
+.disconnect{background:#b42318}
+#status{
+  padding:14px;
+  background:#f1f5f9;
+  border-radius:10px;
+  margin-top:15px;
+  line-height:1.6;
+}
+.small{color:#718096;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>⚡ PowerMeter</h2>
+<p>Bluetooth Meter Connection</p>
+</header>
+
+<div class="card">
+<h3>Bluetooth Connection</h3>
+
+<p class="small">
+Connect a compatible Bluetooth electricity meter.
+</p>
+
+<div id="status">
+Status: Not Connected
+</div>
+
+<button onclick="connectBluetooth()">
+Connect Bluetooth Device
+</button>
+
+<button class="disconnect" onclick="disconnectBluetooth()">
+Disconnect
+</button>
+</div>
+
+<div class="card">
+<h3>Device Information</h3>
+<p id="deviceName">Device: Not Selected</p>
+<p class="small">
+Meter readings require a compatible device
+and its supported communication protocol.
+</p>
+</div>
+
+<script>
+let bluetoothDevice = null;
+
+async function connectBluetooth(){
+
+  if(!navigator.bluetooth){
+    document.getElementById("status").textContent =
+    "Bluetooth is not supported in this browser. Try Chrome on Android using HTTPS.";
+    return;
+  }
+
+  try{
+    document.getElementById("status").textContent =
+    "Searching for Bluetooth devices...";
+
+    bluetoothDevice = await navigator.bluetooth.requestDevice({
+      acceptAllDevices:true,
+      optionalServices:["device_information"]
+    });
+
+    document.getElementById("deviceName").textContent =
+    "Device: " + (bluetoothDevice.name || "Unnamed Device");
+
+    document.getElementById("status").textContent =
+    "Connecting...";
+
+    await bluetoothDevice.gatt.connect();
+
+    document.getElementById("status").textContent =
+    "Bluetooth connected. Meter data protocol verification is still required.";
+
+    bluetoothDevice.addEventListener(
+      "gattserverdisconnected",
+      function(){
+        document.getElementById("status").textContent =
+        "Device disconnected.";
+      }
+    );
+
+  }catch(error){
+    document.getElementById("status").textContent =
+    "Connection failed: " + error.message;
+  }
+}
+
+function disconnectBluetooth(){
+  if(bluetoothDevice && bluetoothDevice.gatt.connected){
+    bluetoothDevice.gatt.disconnect();
+  }
+
+  document.getElementById("status").textContent =
+  "Disconnected.";
+
+  document.getElementById("deviceName").textContent =
+  "Device: Not Selected";
+}
+</script>
+
+</body>
+  </html>
