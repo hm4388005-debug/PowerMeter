@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerMeter - Live Monitoring</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#14213d;color:white;text-align:center;padding:20px}
+.container{max-width:850px;margin:20px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;padding:18px;border-radius:13px;box-shadow:0 3px 12px #00000010}
+.card p{color:#64748b;margin-bottom:8px}
+.value{font-size:25px;font-weight:bold;color:#008675}
+.status{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px}
+button{padding:12px 18px;background:#00a896;color:white;border:0;border-radius:8px;font-size:15px}
+a{color:#008675;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ PowerMeter</h1>
+<p>Electricity Monitoring Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📊 বিদ্যুৎ পর্যবেক্ষণ</h2>
+<p>মিটার: Demo Meter</p>
+<p>সংযোগের অবস্থা: <strong>ডেমো মোড</strong></p>
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+<p>Voltage</p>
+<div class="value" id="voltage">-- V</div>
+</div>
+
+<div class="card">
+<p>Current</p>
+<div class="value" id="current">-- A</div>
+</div>
+
+<div class="card">
+<p>Power</p>
+<div class="value" id="power">-- W</div>
+</div>
+
+<div class="card">
+<p>Energy</p>
+<div class="value" id="energy">-- kWh</div>
+</div>
+
+<div class="card">
+<p>Frequency</p>
+<div class="value" id="frequency">-- Hz</div>
+</div>
+
+<div class="card">
+<p>Power Factor</p>
+<div class="value" id="factor">--</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+<h2>📈 পর্যবেক্ষণ নিয়ন্ত্রণ</h2>
+<p id="time">সর্বশেষ আপডেট: নেই</p>
+<button onclick="showDemo()">ডেমো রিডিং দেখুন</button>
+</div>
+
+<br>
+
+<div class="status">
+<strong>সতর্কতা:</strong> প্রদর্শিত ডেমো রিডিংগুলো বাস্তব মিটার থেকে নেওয়া নয়। বাস্তব পর্যবেক্ষণের জন্য অনুমোদিত মিটার সংযোগ ও ডেটা প্রোটোকল প্রয়োজন।
+</div>
+
+<br>
+
+<p><a href="dashboard.html">← Dashboard-এ ফিরে যান</a></p>
+
+</div>
+
+<script>
+function showDemo(){
+
+const voltage = 220 + Math.random()*10;
+const current = 1 + Math.random()*4;
+const power = voltage * current;
+const energy = Math.random()*5;
+const frequency = 50;
+const factor = 0.90 + Math.random()*0.09;
+
+document.getElementById("voltage").textContent = voltage.toFixed(1)+" V";
+document.getElementById("current").textContent = current.toFixed(2)+" A";
+document.getElementById("power").textContent = power.toFixed(1)+" W";
+document.getElementById("energy").textContent = energy.toFixed(3)+" kWh";
+document.getElementById("frequency").textContent = frequency+" Hz";
+document.getElementById("factor").textContent = factor.toFixed(2);
+
+document.getElementById("time").textContent =
+"ডেমো আপডেট: "+new Date().toLocaleString();
+}
+</script>
+
+</body>
+                                      </html>
