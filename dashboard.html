@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>PowerMeter</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#142338}
+header{background:#10243a;color:white;padding:22px}
+header h1{font-size:27px}
+header p{color:#a9c4d8;margin-top:7px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;padding:18px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 12px #0000000a}
+.card h3{font-size:15px;color:#607187;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.value{font-size:27px;font-weight:bold}
+.unit{font-size:13px;color:#718096}
+button,select{width:100%;padding:13px;border-radius:10px;border:1px solid #dce3eb;font-size:15px;margin-top:9px}
+button{background:#087f8c;color:white;border:0}
+.dark{background:#10243a}
+.status{color:#d97706;font-size:13px;margin-top:8px}
+nav{display:flex;justify-content:space-around;background:white;padding:15px;position:sticky;bottom:0;border-top:1px solid #ddd}
+nav a{color:#087f8c;text-decoration:none;font-size:12px}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚡ PowerMeter</h1>
+<p>Universal Smart Electricity Monitoring</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Meter Connection</h3>
+<div class="value">Not Connected</div>
+<p class="status">● Demo Mode</p>
+<select id="meterType">
+<option value="">Select Meter Type</option>
+<option>Analog Meter</option>
+<option>Digital Meter</option>
+<option>Prepaid Meter</option>
+<option>Postpaid Meter</option>
+<option>Smart Meter</option>
+<option>Three Phase Meter</option>
+<option>Net Meter</option>
+</select>
+<button onclick="connectMeter()">Connect Meter</button>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Voltage</h3>
+<div class="value">--</div>
+<span class="unit">Volt (V)</span>
+</div>
+
+<div class="card">
+<h3>Current</h3>
+<div class="value">--</div>
+<span class="unit">Ampere (A)</span>
+</div>
+
+<div class="card">
+<h3>Power</h3>
+<div class="value">--</div>
+<span class="unit">Watt (W)</span>
+</div>
+
+<div class="card">
+<h3>Energy</h3>
+<div class="value">--</div>
+<span class="unit">kWh</span>
+</div>
+
+</div>
+
+<div class="card">
+<h3>Live Monitoring</h3>
+<p class="unit">Real-time monitoring will be available after connecting a supported meter.</p>
+<button class="dark" onclick="monitor()">Open Monitoring</button>
+</div>
+
+<div class="card">
+<h3>Electricity Bill</h3>
+<div class="value">৳ --</div>
+<p class="unit">Monthly electricity bill</p>
+<button onclick="bill()">View Bill</button>
+</div>
+
+<div class="card">
+<h3>Meter Management</h3>
+<button onclick="addMeter()">+ Add New Meter</button>
+<button class="dark" onclick="history()">Meter History</button>
+</div>
+
+<div class="card">
+<h3>AI Energy Analysis</h3>
+<p class="unit">Smart energy analysis will be available in a future update.</p>
+<button onclick="aiAnalysis()">AI Analysis</button>
+</div>
+
+<div class="card">
+<h3>Settings</h3>
+<select id="language" onchange="changeLanguage()">
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+</select>
+</div>
+
+</main>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Meter</a>
+<a href="#">Monitor</a>
+<a href="#">Bill</a>
+<a href="#">Settings</a>
+</nav>
+
+<footer>
+PowerMeter © 2026
+<br>Universal Smart Electricity System
+</footer>
+
+<script>
+function connectMeter(){
+ const type=document.getElementById("meterType").value;
+ if(!type){alert("প্রথমে মিটারের ধরন নির্বাচন করো");return;}
+ alert(type+" নির্বাচিত হয়েছে। বাস্তব সংযোগ এখনো চালু হয়নি।");
+}
+
+function monitor(){
+ alert("Monitoring module is under development.");
+}
+
+function bill(){
+ alert("Billing module is under development.");
+}
+
+function addMeter(){
+ alert("Multiple meter system is under development.");
+}
+
+function history(){
+ alert("Meter history is under development.");
+}
+
+function aiAnalysis(){
+ alert("AI analysis module is under development.");
+}
+
+function changeLanguage(){
+ const lang=document.getElementById("language").value;
+ alert(lang==="bn"?"বাংলা ভাষা নির্বাচিত":"English selected");
+}
+</script>
+
+</body>
+  </html>
