@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>PowerMeter</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #142338;
+}
+
+header {
+  background: #10243a;
+  color: white;
+  padding: 22px;
+}
+
+header h1 {
+  font-size: 27px;
+}
+
+header p {
+  color: #a9c4d8;
+  margin-top: 6px;
+}
+
+main {
+  padding: 16px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #607187;
+  margin-bottom: 12px;
+}
+
+.value {
+  font-size: 29px;
+  font-weight: bold;
+}
+
+.unit {
+  font-size: 14px;
+  color: #718096;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  background: #087f8c;
+  color: white;
+  font-size: 15px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.secondary {
+  background: #10243a;
+}
+
+.status {
+  color: #d97706;
+  font-size: 13px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 15px 5px;
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid #ddd;
+}
+
+nav a {
+  color: #087f8c;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #718096;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ PowerMeter</h1>
+  <p>Universal Smart Electricity Monitoring</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h3>My Electricity Meter</h3>
+    <div class="value">Not Connected</div>
+    <p class="status">● Demo Mode — No real meter connected</p>
+    <button onclick="connectMeter()">Connect Meter</button>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Voltage</h3>
+      <div class="value">--</div>
+      <span class="unit">Volt (V)</span>
+    </div>
+
+    <div class="card">
+      <h3>Current</h3>
+      <div class="value">--</div>
+      <span class="unit">Ampere (A)</span>
+    </div>
+
+    <div class="card">
+      <h3>Power</h3>
+      <div class="value">--</div>
+      <span class="unit">Watt (W)</span>
+    </div>
+
+    <div class="card">
+      <h3>Energy</h3>
+      <div class="value">--</div>
+      <span class="unit">kWh</span>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Electricity Bill</h3>
+    <div class="value">৳ --</div>
+    <p class="unit">Monthly bill information</p>
+    <button class="secondary" onclick="showBill()">
+      View Electricity Bill
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Meter Management</h3>
+    <button onclick="addMeter()">+ Add New Meter</button>
+    <button class="secondary" onclick="showHistory()">
+      Meter History
+    </button>
+  </div>
+
+</main>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#meter">Meter</a>
+  <a href="#bill">Bill</a>
+  <a href="#history">History</a>
+  <a href="#settings">Settings</a>
+</nav>
+
+<footer>
+  PowerMeter © 2026
+  <br>Smart Electricity Monitoring
+</footer>
+
+<script>
+function connectMeter() {
+  alert("Meter connection module will be added.");
+}
+
+function showBill() {
+  alert("Billing module will be added.");
+}
+
+function addMeter() {
+  alert("Multiple meter support will be added.");
+}
+
+function showHistory() {
+  alert("Meter history module will be added.");
+}
+</script>
+
+</body>
+  </html>
