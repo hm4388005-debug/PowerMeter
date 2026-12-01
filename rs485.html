@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>PowerMeter RS485</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#142338;
+}
+header{
+ background:#10243a;
+ color:white;
+ padding:22px;
+ border-radius:16px;
+}
+.card{
+ background:white;
+ padding:20px;
+ margin-top:18px;
+ border-radius:16px;
+ box-shadow:0 3px 12px #0000000a;
+}
+select,input{
+ width:100%;
+ padding:13px;
+ margin-top:9px;
+ margin-bottom:12px;
+ border:1px solid #dce3eb;
+ border-radius:9px;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:0;
+ border-radius:10px;
+ background:#087f8c;
+ color:white;
+ font-size:15px;
+}
+.status{
+ background:#f1f5f9;
+ padding:14px;
+ border-radius:10px;
+ margin-top:15px;
+ line-height:1.6;
+}
+.small{color:#718096;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>⚡ PowerMeter</h2>
+<p>RS485 Meter Connection</p>
+</header>
+
+<div class="card">
+<h3>Communication Settings</h3>
+
+<label>Baud Rate</label>
+<select id="baud">
+<option value="9600">9600</option>
+<option value="4800">4800</option>
+<option value="19200">19200</option>
+<option value="38400">38400</option>
+</select>
+
+<label>Data Bits</label>
+<select id="bits">
+<option>8</option>
+<option>7</option>
+</select>
+
+<label>Parity</label>
+<select id="parity">
+<option value="none">None</option>
+<option value="even">Even</option>
+<option value="odd">Odd</option>
+</select>
+
+<label>Meter Address</label>
+<input id="address" type="number"
+placeholder="Enter documented meter address">
+
+<button onclick="prepareRS485()">
+Prepare RS485 Connection
+</button>
+
+<div class="status" id="status">
+Status: Not Connected
+</div>
+</div>
+
+<div class="card">
+<h3>Meter Readings</h3>
+<p class="small">
+Voltage: -- V
+<br><br>
+Current: -- A
+<br><br>
+Power: -- W
+<br><br>
+Energy: -- kWh
+</p>
+</div>
+
+<div class="card">
+<h3>Safety Information</h3>
+<p class="small">
+Use only a compatible isolated RS485 interface
+and an authorized meter communication port.
+Never connect a phone or ordinary USB cable
+directly to electrical wiring.
+</p>
+</div>
+
+<script>
+function prepareRS485(){
+
+ const baud=document.getElementById("baud").value;
+ const bits=document.getElementById("bits").value;
+ const parity=document.getElementById("parity").value;
+ const address=document.getElementById("address").value;
+ const status=document.getElementById("status");
+
+ if(!address){
+   status.textContent="Please enter the documented meter address.";
+   return;
+ }
+
+ status.textContent=
+ "Settings prepared: Baud "+baud+
+ ", Data Bits "+bits+
+ ", Parity "+parity+
+ ", Address "+address+
+ ". Actual connection requires a compatible RS485 adapter and meter protocol.";
+}
+</script>
+
+</body>
+  </html>
