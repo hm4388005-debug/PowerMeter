@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerMeter - Billing System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#14213d;color:white;text-align:center;padding:20px}
+.container{max-width:700px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #00000010}
+h2{color:#14213d;margin-top:0}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,button{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{background:#00a896;color:white;border:0;font-weight:bold;cursor:pointer}
+.result{background:#e5f7f3;padding:16px;border-radius:10px;margin-top:15px}
+.amount{font-size:28px;font-weight:bold;color:#008675}
+.notice{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
+a{color:#008675;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ PowerMeter</h1>
+<p>Electricity Billing System</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🧮 বিদ্যুৎ বিল হিসাব</h2>
+
+<label>মিটারের ধরন</label>
+<select id="meterType">
+<option value="residential">আবাসিক (Residential)</option>
+<option value="commercial">বাণিজ্যিক (Commercial)</option>
+<option value="industrial">শিল্প (Industrial)</option>
+</select>
+
+<label>আগের মিটার রিডিং (kWh)</label>
+<input type="number" id="previous" min="0" step="any" placeholder="যেমন: 1200">
+
+<label>বর্তমান মিটার রিডিং (kWh)</label>
+<input type="number" id="current" min="0" step="any" placeholder="যেমন: 1350">
+
+<label>প্রতি ইউনিটের আনুমানিক মূল্য (৳)</label>
+<input type="number" id="rate" min="0" step="any" value="8" placeholder="প্রতি ইউনিটের মূল্য">
+
+<label>অতিরিক্ত চার্জ (৳)</label>
+<input type="number" id="extra" min="0" step="any" value="0">
+
+<button onclick="calculateBill()">বিল হিসাব করুন</button>
+
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>📘 হিসাবের নিয়ম</h2>
+<p>ব্যবহৃত ইউনিট = বর্তমান রিডিং − আগের রিডিং</p>
+<p>আনুমানিক বিল = ব্যবহৃত ইউনিট × প্রতি ইউনিটের মূল্য + অতিরিক্ত চার্জ</p>
+</div>
+
+<div class="notice">
+<strong>গুরুত্বপূর্ণ:</strong> এটি একটি সাধারণ আনুমানিক বিল ক্যালকুলেটর। এখানে কোনো সরকারি ট্যারিফ স্বয়ংক্রিয়ভাবে যুক্ত নেই। প্রকৃত বিলের সঙ্গে স্ল্যাব, ডিমান্ড চার্জ, মিটার ভাড়া, VAT, ভর্তুকি ও অন্যান্য নিয়মের কারণে পার্থক্য হতে পারে। সরকারি বিল হিসেবে ব্যবহার করবে না।
+</div>
+
+<p><a href="dashboard.html">← Dashboard-এ ফিরে যান</a></p>
+
+</div>
+
+<script>
+function calculateBill(){
+const previous = Number(document.getElementById("previous").value);
+const current = Number(document.getElementById("current").value);
+const rate = Number(document.getElementById("rate").value);
+const extra = Number(document.getElementById("extra").value);
+
+const result = document.getElementById("result");
+
+if(
+document.getElementById("previous").value === "" ||
+document.getElementById("current").value === "" ||
+document.getElementById("rate").value === "" ||
+document.getElementById("extra").value === "" ||
+!Number.isFinite(previous) ||
+!Number.isFinite(current) ||
+!Number.isFinite(rate) ||
+!Number.isFinite(extra) ||
+previous < 0 || current < previous || rate < 0 || extra < 0
+){
+result.innerHTML = "<p style='color:red'>সঠিক রিডিং ও চার্জ লিখুন। বর্তমান রিডিং আগের রিডিংয়ের চেয়ে কম হতে পারবে না।</p>";
+return;
+}
+
+const units = current - previous;
+const energyCost = units * rate;
+const total = energyCost + extra;
+
+result.innerHTML = `
+<div class="result">
+<h3>আপনার আনুমানিক বিল</h3>
+<p>ব্যবহৃত ইউনিট: <strong>${units.toFixed(2)} kWh</strong></p>
+<p>বিদ্যুৎ খরচ: ৳${energyCost.toFixed(2)}</p>
+<p>অতিরিক্ত চার্জ: ৳${extra.toFixed(2)}</p>
+<hr>
+<p>মোট আনুমানিক বিল:</p>
+<div class="amount">৳${total.toFixed(2)}</div>
+</div>
+`;
+}
+</script>
+
+</body>
+  </html>
