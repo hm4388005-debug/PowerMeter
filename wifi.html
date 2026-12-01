@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>PowerMeter Wi-Fi</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#142338;
+}
+header{
+  background:#10243a;
+  color:white;
+  padding:22px;
+  border-radius:16px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-top:18px;
+  border-radius:16px;
+  box-shadow:0 3px 12px #0000000a;
+}
+input{
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  margin-bottom:12px;
+  border:1px solid #dce3eb;
+  border-radius:9px;
+  font-size:15px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:0;
+  border-radius:10px;
+  background:#087f8c;
+  color:white;
+  font-size:16px;
+}
+#status{
+  background:#f1f5f9;
+  padding:14px;
+  border-radius:10px;
+  margin-top:15px;
+  line-height:1.6;
+}
+.small{color:#718096;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>⚡ PowerMeter</h2>
+<p>Wi-Fi Meter Connection</p>
+</header>
+
+<div class="card">
+<h3>Smart Meter Network</h3>
+
+<label>Meter IP Address</label>
+<input id="ip" type="text"
+placeholder="Example: 192.168.1.100">
+
+<label>Port (Optional)</label>
+<input id="port" type="number"
+placeholder="Example: 8080">
+
+<button onclick="testConnection()">
+Test Connection
+</button>
+
+<div id="status">
+Status: Not Tested
+</div>
+</div>
+
+<div class="card">
+<h3>Connection Information</h3>
+<p class="small">
+This module prepares a connection test for
+a supported smart meter network endpoint.
+</p>
+<p class="small">
+A compatible meter API and its authentication
+method are required to retrieve real readings.
+</p>
+</div>
+
+<script>
+async function testConnection(){
+
+ const ip=document.getElementById("ip").value.trim();
+ const port=document.getElementById("port").value.trim();
+ const status=document.getElementById("status");
+
+ if(!ip){
+   status.textContent="Please enter the meter IP address.";
+   return;
+ }
+
+ if(!/^[a-zA-Z0-9.-]+$/.test(ip)){
+   status.textContent="Invalid address.";
+   return;
+ }
+
+ status.textContent="Address entered. Checking requires a documented meter API.";
+
+ if(!port){
+   status.textContent="Address saved for testing. Enter the documented port when required.";
+   return;
+ }
+
+ if(Number(port)<1 || Number(port)>65535){
+   status.textContent="Invalid port number.";
+   return;
+ }
+
+ status.textContent=
+ "Connection details entered. No live connection has been established yet. A supported API endpoint is required.";
+}
+</script>
+
+</body>
+  </html>
