@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>PowerMeter Optical</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#142338;
+}
+header{
+ background:#10243a;
+ color:white;
+ padding:22px;
+ border-radius:16px;
+}
+.card{
+ background:white;
+ padding:20px;
+ margin-top:18px;
+ border-radius:16px;
+ box-shadow:0 3px 12px #0000000a;
+}
+select,input{
+ width:100%;
+ padding:13px;
+ margin-top:9px;
+ border:1px solid #dce3eb;
+ border-radius:9px;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border:0;
+ border-radius:10px;
+ background:#087f8c;
+ color:white;
+ font-size:15px;
+}
+.status{
+ background:#f1f5f9;
+ padding:14px;
+ border-radius:10px;
+ margin-top:15px;
+ line-height:1.6;
+}
+.small{color:#718096;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>⚡ PowerMeter</h2>
+<p>Optical Meter Connection</p>
+</header>
+
+<div class="card">
+<h3>Optical Interface</h3>
+
+<p class="small">
+Select your compatible optical meter interface.
+</p>
+
+<select id="interface">
+<option value="">Select Interface</option>
+<option value="usb">USB Optical Probe</option>
+<option value="bluetooth">Bluetooth Optical Adapter</option>
+<option value="serial">Supported Serial Interface</option>
+</select>
+
+<button onclick="prepareConnection()">
+Prepare Connection
+</button>
+
+<div class="status" id="status">
+Status: Not Connected
+</div>
+</div>
+
+<div class="card">
+<h3>Meter Information</h3>
+
+<p id="meter">Meter: Not Detected</p>
+
+<p class="small">
+Optical communication requires a compatible
+probe, supported meter protocol and authorized access.
+</p>
+</div>
+
+<div class="card">
+<h3>Reading Information</h3>
+<p class="small">
+Voltage: -- V
+<br><br>
+Current: -- A
+<br><br>
+Power: -- W
+<br><br>
+Energy: -- kWh
+</p>
+</div>
+
+<script>
+function prepareConnection(){
+
+ const selected=document.getElementById("interface").value;
+ const status=document.getElementById("status");
+
+ if(!selected){
+   status.textContent="Please select an optical interface.";
+   return;
+ }
+
+ status.textContent=
+ "Selected interface: "+selected+
+ ". Connection requires a compatible optical probe and meter protocol.";
+
+ document.getElementById("meter").textContent=
+ "Meter: Awaiting authorized device detection";
+}
+</script>
+
+</body>
+  </html>
