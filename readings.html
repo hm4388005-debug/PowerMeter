@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerMeter - Reading History</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#14213d;color:white;padding:20px;text-align:center}
+.container{max-width:750px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;border-radius:13px;margin-bottom:15px;box-shadow:0 3px 12px #00000010}
+h2{color:#14213d;margin-top:0}
+label{display:block;font-weight:bold;margin-top:12px}
+input,button{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{background:#00a896;color:white;border:0;font-weight:bold}
+.delete{background:#dc3545;width:auto;padding:8px 12px}
+.result{background:#e5f7f3;padding:14px;border-radius:9px;margin-top:15px}
+.record{border-left:4px solid #00a896;padding:12px;background:#f8fafc;margin:12px 0;border-radius:8px}
+.notice{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
+a{color:#008675;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ PowerMeter</h1>
+<p>Manual Meter Reading & History</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📝 নতুন রিডিং সংরক্ষণ</h2>
+
+<form id="readingForm">
+
+<label>মিটারের নাম</label>
+<input id="meterName" value="My BREB Meter" required>
+
+<label>রিডিং তারিখ</label>
+<input type="date" id="readingDate" required>
+
+<label>মিটারের রিডিং (kWh)</label>
+<input type="number" id="readingValue"
+min="0" step="0.1" placeholder="যেমন: 7635.3" required>
+
+<button type="submit">রিডিং সংরক্ষণ করুন</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>📊 রিডিংয়ের ইতিহাস</h2>
+<div id="history">
+<p>এখনো কোনো রিডিং সংরক্ষণ করা হয়নি।</p>
+</div>
+</div>
+
+<div class="notice">
+<strong>গুরুত্বপূর্ণ:</strong> এখানে হাতে লেখা রিডিং আপনার ফোনের ব্রাউজারে সংরক্ষিত হবে। এটি বাস্তব মিটার থেকে স্বয়ংক্রিয় রিডিং নয়। প্রথম রিডিংটি প্রাথমিক রিডিং হিসেবে থাকবে। পরবর্তী রিডিং থেকে ব্যবহৃত ইউনিট হিসাব হবে।
+</div>
+
+<p><a href="dashboard.html">← Dashboard-এ ফিরে যান</a></p>
+
+</div>
+
+<script>
+const form = document.getElementById("readingForm");
+const historyBox = document.getElementById("history");
+const result = document.getElementById("result");
+
+let readings = JSON.parse(
+localStorage.getItem("powermeter_readings") || "[]"
+);
+
+document.getElementById("readingDate").value =
+new Date().toLocaleDateString("en-CA");
+
+function save(){
+localStorage.setItem(
+"powermeter_readings",
+JSON.stringify(readings)
+);
+showHistory();
+}
+
+function showHistory(){
+historyBox.innerHTML = "";
+
+if(readings.length === 0){
+historyBox.innerHTML =
+"<p>এখনো কোনো রিডিং সংরক্ষণ করা হয়নি।</p>";
+return;
+}
+
+readings.forEach((item,index)=>{
+const div = document.createElement("div");
+div.className = "record";
+
+const title = document.createElement("strong");
+title.textContent = item.name;
+
+const details = document.createElement("p");
+details.textContent =
+"তারিখ: " + item.date +
+" | রিডিং: " + item.value.toFixed(1) + " kWh";
+
+const usage = document.createElement("p");
+usage.textContent = item.units === null
+? "প্রাথমিক রিডিং"
+: "ব্যবহৃত ইউনিট: " + item.units.toFixed(1) + " kWh";
+
+const del = document.createElement("button");
+del.className = "delete";
+del.textContent = "মুছে ফেলুন";
+
+del.addEventListener("click",()=>{
+if(confirm("এই রিডিং মুছে ফেলতে চান?")){
+readings.splice(index,1);
+recalculate();
+save();
+}
+});
+
+div.append(title,details,usage,del);
+historyBox.appendChild(div);
+});
+}
+
+function recalculate(){
+readings.sort((a,b)=>a.date.localeCompare(b.date));
+
+readings.forEach((item,index)=>{
+if(index === 0){
+item.units = null;
+}else{
+item.units = item.value - readings[index-1].value;
+}
+});
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const name = document.getElementById("meterName").value.trim();
+const date = document.getElementById("readingDate").value;
+const value = Number(document.getElementById("readingValue").value);
+
+if(!name || !date || !Number.isFinite(value) || value < 0){
+alert("সঠিক তথ্য লিখুন।");
+return;
+}
+
+if(readings.some(item=>item.date === date && item.name === name)){
+alert("এই মিটারের এই তারিখের রিডিং আগে থেকেই আছে।");
+return;
+}
+
+const sameMeter = readings.filter(item=>item.name === name);
+
+if(sameMeter.some(item=>item.date > date)){
+alert("পুরোনো তারিখের রিডিং যোগ করতে হলে তারিখের ক্রম ঠিক রাখুন।");
+return;
+}
+
+if(sameMeter.length > 0){
+const latest = sameMeter.reduce((a,b)=>
+a.date > b.date ? a : b
+);
+
+if(value < latest.value){
+alert("নতুন রিডিং আগের রিডিংয়ের চেয়ে কম হতে পারবে না।");
+return;
+}
+}
+
+readings.push({
+name:name,
+date:date,
+value:value,
+units:null
+});
+
+recalculate();
+save();
+
+const latest = readings
+.filter(item=>item.name === name)
+.sort((a,b)=>a.date.localeCompare(b.date));
+
+const last = latest[latest.length-1];
+
+result.innerHTML =
+'<div class="result"><strong>রিডিং সংরক্ষিত হয়েছে!</strong><p>' +
+(last.units === null
+? "এটি প্রথম রিডিং। পরবর্তী রিডিংয়ের সঙ্গে তুলনা করা যাবে।"
+: "ব্যবহৃত ইউনিট: " + last.units.toFixed(1) + " kWh") +
+'</p></div>';
+
+document.getElementById("readingValue").value = "";
+});
+
+showHistory();
+</script>
+
+</body>
+  </html>
